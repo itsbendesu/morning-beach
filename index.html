@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Morning Beach &mdash; Galiano Island</title>
+  <title>Morning Beach — Galiano Island</title>
   <meta name="description" content="House guide for Morning Beach, a waterfront home on Galiano Island, BC.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -530,152 +530,6 @@
       flex-shrink: 0;
     }
 
-    /* ---- EDIT MODE ---- */
-    .edit-toggle {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 300;
-      padding: 10px 18px;
-      background: var(--ink);
-      color: var(--white);
-      border: none;
-      border-radius: 8px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .edit-toggle:hover { background: #333; }
-    .edit-toggle.active { background: var(--sage); }
-    .edit-toggle .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.3);
-      transition: background 0.3s;
-    }
-    .edit-toggle.active .dot { background: #8FD88A; }
-
-    body.editing [data-editable] {
-      outline: 1.5px dashed rgba(94, 114, 88, 0.3);
-      outline-offset: 4px;
-      border-radius: 3px;
-      cursor: text;
-      transition: outline-color 0.2s;
-    }
-    body.editing [data-editable]:hover {
-      outline-color: rgba(94, 114, 88, 0.6);
-    }
-    body.editing [data-editable]:focus {
-      outline: 2px solid var(--sage);
-      outline-offset: 4px;
-    }
-
-    .edit-bar {
-      position: fixed;
-      bottom: 24px;
-      right: 160px;
-      z-index: 300;
-      display: flex;
-      gap: 8px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: all 0.3s;
-    }
-    .edit-bar.show { opacity: 1; pointer-events: all; transform: translateY(0); }
-    .edit-bar button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    }
-    .edit-bar .btn-save { background: var(--sage); color: var(--white); }
-    .edit-bar .btn-save:hover { background: #4e6148; }
-    .edit-bar .btn-reset { background: var(--white); color: var(--ink); border: 1px solid var(--ink); }
-    .edit-bar .btn-reset:hover { background: #f0f0f0; }
-    .edit-saved {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      z-index: 400;
-      background: var(--ink);
-      color: var(--white);
-      padding: 14px 28px;
-      border-radius: 10px;
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 500;
-      opacity: 0;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .edit-saved.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-    .edit-saved::before {
-      content: '\2713';
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      line-height: 20px;
-      text-align: center;
-      background: var(--sage);
-      border-radius: 50%;
-      font-size: 12px;
-    }
-
-    /* ---- IMAGE EDIT MODE ---- */
-    body.editing [data-img-id] {
-      position: relative;
-      cursor: pointer;
-    }
-    body.editing [data-img-id]::after {
-      content: 'Click to replace';
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(0,0,0,0.7);
-      color: white;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-    body.editing [data-img-id]:hover::after {
-      opacity: 1;
-    }
-    /* The ::after needs a positioned parent — for images inside containers */
-    body.editing .split-img,
-    body.editing .mosaic-item,
-    body.editing .room-feature-img,
-    body.editing .hero-bg,
-    body.editing .img-full {
-      position: relative;
-    }
-
     /* ---- FOOTER ---- */
     .footer {
       background: var(--ink);
@@ -762,7 +616,7 @@
 
   <!-- Mobile overlay -->
   <div class="nav-overlay" id="navOverlay">
-    <button class="nav-overlay-close" id="navClose">&times;</button>
+    <button class="nav-overlay-close" id="navClose">×</button>
     <a href="#space">The Space</a>
     <a href="#arriving">Arriving</a>
     <a href="#guide">House Guide</a>
@@ -791,9 +645,9 @@
       <div class="reveal">
         <p class="t-label">Welcome</p>
         <h2 class="t-display">Make yourself<br>at home</h2>
-        <p class="t-body">Morning Beach is our family's waterfront retreat on Galiano Island, one of BC's Southern Gulf Islands. We're so happy you're here.</p>
-        <p class="t-body">This guide should have everything you need to settle in&mdash;from getting here to the WiFi password to where to find the best tacos on the island. For anything it doesn't cover, just give us a call.</p>
-        <p class="sig">Ben, Emily, Nora &amp; Molly</p>
+        <p class="t-body">Morning Beach is our family's waterfront retreat on Galiano Island, the gem of BC's Southern Gulf Islands. We're happy you're here.</p>
+        <p class="t-body">This guide should have everything you need to settle in—from finding the house to the WiFi password to where to get the best tacos and ice cream. And f<span style="font-family: var(--sans);">or anything it doesn't cover, just give us a call.</span></p>
+        <p class="sig">~ Ben, Emily, Nora &amp; Molly</p>
       </div>
     </div>
     <div class="split-img">
@@ -805,9 +659,9 @@
   <section class="pad" id="space">
     <div class="max-w">
       <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
-        <p class="t-label">The Space</p>
-        <h2 class="t-display">Room to breathe</h2>
-        <p class="t-lead" style="margin-top: 20px;">Four bedrooms, four bathrooms, a sun-drenched loft, and direct beach access through the garden.</p>
+        <p class="t-label">The House</p>
+        <h2 class="t-display">Space to unwind</h2>
+        <p class="t-lead" style="margin-top: 20px;">Four bedrooms, four bathrooms, a sun-drenched loft, and 7 acres of private Gulf Island paradise.</p>
       </div>
 
       <div class="mosaic mosaic-featured reveal" style="margin-bottom: 6px;">
@@ -844,8 +698,8 @@
   <section class="pad" style="background: var(--cream-dark);">
     <div class="max-w">
       <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
-        <p class="t-label">Bedrooms</p>
-        <h2 class="t-display">Four bedrooms,<br>two floors</h2>
+        <p class="t-label">Sleeping arrangements</p>
+        <h2 class="t-display">Four bedrooms,&nbsp;<br><div>plenty of privacy</div></h2>
       </div>
 
       <div class="room-feature reveal">
@@ -854,7 +708,7 @@
         </div>
         <div class="room-feature-text">
           <h3 class="t-subheading">Master Bedroom</h3>
-          <p class="t-body">Upstairs with vaulted wood ceilings, a rocking chair you'll have a hard time leaving, and windows that look straight into the forest canopy. Queen bed.</p>
+          <p class="t-body">Upstairs with vaulted wood ceilings, a rocking chair you'll have a hard time leaving, and windows that look straight into the forest canopy. King-sized bed.</p>
         </div>
       </div>
 
@@ -863,8 +717,8 @@
           <img src="img/bedroom-queen.jpg" alt="Garden bedroom" loading="lazy">
         </div>
         <div class="room-feature-text">
-          <h3 class="t-subheading">Garden Bedroom</h3>
-          <p class="t-body">On the main floor with French doors that open right onto the garden. Queen bed, and beautiful morning light from the east.</p>
+          <h3 class="t-subheading">Garden Bedrooms</h3>
+          <p class="t-body">Two easy to access rooms on the main floor, each with a private en suite and separate entrances to the outside. Queen beds in each.&nbsp;</p>
         </div>
       </div>
 
@@ -874,7 +728,7 @@
         </div>
         <div class="room-feature-text">
           <h3 class="t-subheading">Bunk Room</h3>
-          <p class="t-body">A double below and single above, with French doors to the garden. Works well for kids or an extra couple looking for their own space.</p>
+          <p class="t-body">Two single beds, with French doors to the side yard and easy access to the beach. Works well for kids or as a common room for quick changes and outdoor showers.</p>
         </div>
       </div>
     </div>
@@ -887,14 +741,14 @@
     </div>
     <div class="split-text">
       <div class="reveal">
-        <p class="t-label">Arriving</p>
+        <p class="t-label">Arrival</p>
         <h2 class="t-display">Getting here</h2>
         <p class="t-body" style="margin-bottom: 32px;">1022 Ellis Road, Galiano Island</p>
         <ol class="dir-list">
-          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">After leaving the ferry, head northwest on Sturdies Bay Road for 3km until you reach the junction. You'll see the Hummingbird Pub on your right.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">After leaving the ferry, head northwest on Sturdies Bay Road for 3km until you reach the junction just past the Hummingbird pub.</span></li>
           <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto Porlier Pass Rd and drive 400m until you reach Ellis Road (signs for golf course).</span></li>
-          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto Ellis Road and drive 1km. The road turns to dirt after 600m.</span></li>
-          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto 1022 Ellis Road (marked). Just after a shore access&mdash;you'll see a small parking area.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto Ellis Road and drive another 1km. The road turns to dirt after 600m. Keep going.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto 1022 Ellis Road (marked) just after shore access #57 (you'll see a small parking area).</span></li>
           <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Go 200m down the lane until you reach the house. You've made it.</span></li>
         </ol>
       </div>
@@ -905,15 +759,15 @@
   <div class="info-row">
     <div class="info-block reveal">
       <h3 class="t-subheading">The Key</h3>
-      <p class="t-body">You'll find a lock box hanging on the door handle at the side entrance. The code is <strong>6587</strong>. The key inside unlocks the same door.</p>
+      <p class="t-body">You'll find a lock box hanging on the door handle at the side entrance. The code will have been provided to you via text or email. The key inside unlocks the same door.</p>
     </div>
     <div class="info-block reveal reveal-delay-1">
       <h3 class="t-subheading">Hot Water</h3>
-      <p class="t-body">There's a breaker panel to the left as you come in. Check that breaker <strong>#42</strong> is switched on&mdash;that's the hot water heater, and we sometimes turn it off when we're away for a while.</p>
+      <p class="t-body">There's a breaker panel to the left as you come in. Check that breaker <strong>#42</strong> is switched on—that's the hot water heater, and we sometimes turn it off when we're away for a while.</p>
     </div>
     <div class="info-block reveal reveal-delay-2">
       <h3 class="t-subheading">Water Main</h3>
-      <p class="t-body">If you notice a stair "missing" to your right when you come in, it means the water main is off. Just reach inside the gap, turn the handle 90&deg;, and pop the stair back in place. You should hear the water start moving through the pipes.</p>
+      <p class="t-body">If you notice a stair "missing" to your right when you come in, it means the water main is off. Just reach inside the gap, turn the handle 90°, and pop the stair back in place (we'll let you know if it's been turned off).</p>
     </div>
   </div>
 
@@ -931,24 +785,24 @@
         <h3 class="t-subheading">WiFi</h3>
         <p class="t-body">Network: <strong>MooreHull</strong></p>
         <button class="wifi-btn" onclick="copyWifi(this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
           morning-beach
         </button>
         <div class="wifi-msg">Copied to clipboard</div>
       </div>
       <div class="info-block reveal reveal-delay-1">
         <h3 class="t-subheading">Water</h3>
-        <p class="t-body">The water comes from a well on the property and is great for drinking. It's a precious resource on Galiano, so we'd appreciate you being mindful&mdash;quick showers, and keeping laundry to a minimum goes a long way.</p>
+        <p class="t-body">The water comes from a well on the property and is excellent. It's a precious resource on Galiano, so please keep showers brief and laundry to a minimum.&nbsp;</p>
       </div>
       <div class="info-block reveal reveal-delay-2">
         <h3 class="t-subheading">Septic</h3>
-        <p class="t-body">We're on a sensitive septic system, so please stick to flushing only the expected and try to keep food scraps out of the sink. Your cooperation keeps everything running smoothly.</p>
+        <p class="t-body">We're on a sensitive septic system, so please stick to flushing only the expected and try to keep food scraps out of the sink.&nbsp;</p>
       </div>
     </div>
     <div class="info-row" style="border-top: none;">
       <div class="info-block reveal">
         <h3 class="t-subheading">Heat</h3>
-        <p class="t-body">The electric heater thermostats will be turned down to 10&deg; when you arrive. The wood stove is the real star&mdash;it'll keep the whole place cozy. Just use wood from the stack next to the bunkie (the stuff under the shelter isn't dry yet).</p>
+        <p class="t-body">There are electric thermostats in most rooms—please turn back down to 10 degrees when leaving. For the wood stove, you'll find wood next to the bunkie that will be seasoned and ready for use.</p>
       </div>
       <div class="info-block reveal reveal-delay-1">
         <h3 class="t-subheading">BBQ</h3>
@@ -956,7 +810,7 @@
       </div>
       <div class="info-block reveal reveal-delay-2">
         <h3 class="t-subheading">Recycling &amp; Garbage</h3>
-        <p class="t-body">The big blue container under the espresso machine is for recycling&mdash;once it's full, you can sort it into the bins in the shelter behind the house. For garbage, please take it off-island with you, or drop it at the Corner Store on Saturdays between 10 and 2 for a small fee.</p>
+        <p class="t-body">The big blue container under the espresso machine is for recycling—once full, sort it into the bins in the shelter behind the house. Please take garbage off-island with you, or drop it at the Corner Store on Saturdays between 10 and 2 for a small fee.</p>
       </div>
     </div>
   </section>
@@ -978,11 +832,11 @@
     </div>
     <div class="info-block reveal reveal-delay-1">
       <h3 class="t-subheading">Outdoor Shower</h3>
-      <p class="t-body">A great way to rinse off sandy feet. Make sure the water is turned on at the side of the house and the propane tank is on&mdash;the hot water kicks in automatically. Use the yellow lever inside the stall. Please turn the water off at the house each night, just in case.</p>
+      <p class="t-body">A great way to rinse off sandy feet. Make sure the water is turned on at the side of the house and the propane tank is on—the hot water kicks in automatically. Use the yellow lever inside the stall. Please turn the water off at the house each night, just in case.</p>
     </div>
     <div class="info-block reveal reveal-delay-2">
       <h3 class="t-subheading">The Bunkie</h3>
-      <p class="t-body">A place for the young, the beleaguered, or the poorly behaved. It's finally finished and sleeps 2&ndash;3 kids comfortably up in the loft. Keys are in the bowl near the side entrance, under the board games.</p>
+      <p class="t-body">A place for the young, the beleaguered, or the poorly behaved. It's finally finished and sleeps 2–3 kids comfortably up in the loft. Keys are in the bowl near the side entrance, under the board games.</p>
     </div>
   </div>
 
@@ -1005,41 +859,41 @@
       <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
         <p class="t-label">Explore</p>
         <h2 class="t-display">Island favourites</h2>
-        <p class="t-lead" style="margin-top: 16px;">There are pamphlets in the basket by the door, but honestly the best way to find out what's happening is to check the Daystar Market bulletin board or just ask a local. Here are some of our family's go-tos.</p>
+        <p class="t-lead" style="margin-top: 16px;">There are pamphlets in the basket by the door, but here are some of our family's regular island haunts.</p>
       </div>
     </div>
     <div class="places reveal">
       <a href="https://www.google.com/maps/search/Pilgrimme+restaurant+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Pilgrimme<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-name">Pilgrimme<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
         <div class="place-desc">Fine dining with a farm-to-table ethos. Our top pick for a special dinner.</div>
       </a>
       <a href="https://www.google.com/maps/search/Lola+restaurant+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Lola's<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-name">Lola's<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
         <div class="place-desc">Relaxed dinner spot. Great for families.</div>
       </a>
       <a href="https://www.google.com/maps/search/Max+Moritz+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Max &amp; Moritz<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-        <div class="place-desc">Tacos and ice cream at the Marina. A must.</div>
+        <div class="place-name">Max &amp; Moritz<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
+        <div class="place-desc">Tacos and ice cream at the ferry terminal. Arrive a little early for your boat and grab a meal.</div>
       </a>
       <a href="https://www.google.com/maps/search/Sturdies+Bay+Bakery+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Sturdies Bay Bakery<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-name">Sturdies Bay Bakery<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
         <div class="place-desc">Excellent sandwiches and baked goods near the ferry.</div>
       </a>
       <a href="https://www.google.com/maps/search/Pink+Geranium+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Pink Geranium<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-        <div class="place-desc">A lovely lunch spot.</div>
+        <div class="place-name">Pink Geranium<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
+        <div class="place-desc">A lovely new lunch spot from the owners of Bodega Ridge. Incredible soups and sandwiches.</div>
       </a>
       <a href="https://www.google.com/maps/search/Corner+Store+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Corner Store<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-        <div class="place-desc">Candy and essentials. Saturday garbage drop-off 10&ndash;2.</div>
+        <div class="place-name">Corner Store<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
+        <div class="place-desc">Candy and essentials. Saturday garbage drop-off 10–2.</div>
       </a>
       <a href="https://www.google.com/maps/search/Galiano+Golf+Course+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Galiano Golf Course<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-        <div class="place-desc">Sweet 9-hole course just down the road.</div>
+        <div class="place-name">Galiano Golf Course<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
+        <div class="place-desc">A very fun and welcoming 9-hole course just down the road.</div>
       </a>
       <a href="https://www.google.com/maps/search/Galiano+Island+Community+Library+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
-        <div class="place-name">Tennis Courts<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-        <div class="place-desc">Cedar-plank courts behind the library. A Galiano original.</div>
+        <div class="place-name">Tennis Courts<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg></div>
+        <div class="place-desc">Cedar-plank courts behind the library. There's also a sports field nearby and a great library.</div>
       </a>
     </div>
   </section>
@@ -1056,14 +910,14 @@
         <div>
           <p class="t-label">Departure</p>
           <h2 class="t-display">Before you leave</h2>
-          <p class="t-body" style="margin-top: 20px;">We really appreciate you taking care of our place. If you have time for a quick run-through before you head out, it makes a big difference for the next guests (and for us).</p>
+          <p class="t-body" style="margin-top: 20px;">We appreciate you taking care of the place. If you have time for a quick run-through before you head out, it makes a big difference for the next guests (and for us).</p>
         </div>
         <div>
           <ul class="check-list">
-            <li class="check-item"><span class="check-box"></span>Close all windows (leave 1&ndash;2 upstairs cracked in summer)</li>
-            <li class="check-item"><span class="check-box"></span>Turn off fans &amp; set thermostats to 10&deg;</li>
-            <li class="check-item"><span class="check-box"></span>If you have time, run laundry through&mdash;otherwise just strip the beds and hang towels to prevent mildew</li>
-            <li class="check-item"><span class="check-box"></span>Wipe down bathrooms &amp; empty garbage</li>
+            <li class="check-item"><span class="check-box"></span>Close all windows (leave 1–2 upstairs cracked in summer)</li>
+            <li class="check-item"><span class="check-box"></span>Turn off fans &amp; set thermostats to 10° (or off in summer)</li>
+            <li class="check-item"><span class="check-box"></span>If you have time, run laundry through—otherwise just strip the beds and hang towels to prevent mildew</li>
+            <li class="check-item"><span class="check-box"></span>Wipe down bathrooms &amp; empty garbages</li>
             <li class="check-item"><span class="check-box"></span>There's a vacuum in the bunk room if you're able to do a quick once-over</li>
             <li class="check-item"><span class="check-box"></span>Bring in outside cushions</li>
             <li class="check-item"><span class="check-box"></span>Take garbage &amp; sort recycling behind house</li>
@@ -1085,37 +939,24 @@
         <p class="t-lead" style="margin-top: 16px; max-width: 460px;">Don't hesitate to reach out. We're always happy to help, and we love hearing how your stay is going.</p>
         <div class="contact-links">
           <a href="tel:2505896587" class="contact-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
             250-589-6587
           </a>
           <a href="mailto:itsbenmoore@gmail.com" class="contact-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 7L2 7"></path></svg>
             itsbenmoore@gmail.com
           </a>
         </div>
-        <p class="t-body" style="margin-top: 48px; font-size: 14px; color: rgba(255,255,255,0.25);">Emergency &middot; Zeus &ldquo;Captain Galiano&rdquo; 250-539-8019 &middot; Gord Reimer (arborist) 250-539-8009</p>
+        <p class="t-body" style="margin-top: 48px; font-size: 14px; color: rgba(255,255,255,0.25);">Emergency · Zeus “Captain Galiano” 250-539-8019 · Gord Reimer (arborist) 250-539-8009</p>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <span>Morning Beach &middot; 1022 Ellis Road, Galiano Island, BC</span>
+    <span>Morning Beach · 1022 Ellis Road, Galiano Island, BC</span>
     <a href="https://www.homeexchange.com/homes/view/2126742" target="_blank" rel="noopener">HomeExchange</a>
   </footer>
-
-  <!-- EDIT MODE UI -->
-  <button class="edit-toggle" id="editToggle">
-    <span class="dot"></span>
-    <span id="editLabel">Edit</span>
-  </button>
-  <div class="edit-bar" id="editBar">
-    <button class="btn-save" onclick="saveEdits()">Save changes</button>
-    <button class="btn-reset" onclick="resetEdits()">Reset</button>
-    <button class="btn-save" onclick="exportHTML()" style="background: var(--ink);">Export HTML</button>
-  </div>
-  <div class="edit-saved" id="editSaved">Changes saved</div>
-  <input type="file" id="imgPicker" accept="image/*" style="display:none">
 
   <script>
     // Nav scroll
@@ -1166,200 +1007,9 @@
       });
     }
 
-    // ---- EDIT MODE ----
-    // Tag all editable text elements
-    const editableSelectors = [
-      '.t-display', '.t-heading', '.t-subheading', '.t-body', '.t-lead', '.t-label',
-      '.hero-title', '.hero-sub',
-      '.sig', '.dir-text', '.check-item', '.place-desc',
-      '.place-name'
-    ];
-    let editId = 0;
-    editableSelectors.forEach(sel => {
-      document.querySelectorAll(sel).forEach(el => {
-        if (el.tagName === 'BUTTON' || el.closest('button')) return;
-        el.setAttribute('data-editable', 'e-' + editId++);
-      });
-    });
-
-    // Tag all content images
-    let imgId = 0;
-    const imgContainerSelectors = [
-      '.hero-bg', '.split-img', '.mosaic-item', '.room-feature-img', '.img-full'
-    ];
-    imgContainerSelectors.forEach(sel => {
-      document.querySelectorAll(sel).forEach(container => {
-        const img = container.querySelector('img');
-        if (img) {
-          const id = 'img-' + imgId++;
-          container.setAttribute('data-img-id', id);
-          img.setAttribute('data-original-src', img.getAttribute('src'));
-        }
-      });
-    });
-
-    const editToggle = document.getElementById('editToggle');
-    const editLabel = document.getElementById('editLabel');
-    const editBar = document.getElementById('editBar');
-    const editSaved = document.getElementById('editSaved');
-    const imgPicker = document.getElementById('imgPicker');
-    let editing = false;
-    let activeImgContainer = null;
-
-    editToggle.addEventListener('click', () => {
-      editing = !editing;
-      document.body.classList.toggle('editing', editing);
-      editToggle.classList.toggle('active', editing);
-      editLabel.textContent = editing ? 'Editing' : 'Edit';
-      editBar.classList.toggle('show', editing);
-
-      document.querySelectorAll('[data-editable]').forEach(el => {
-        el.contentEditable = editing ? 'true' : 'false';
-      });
-    });
-
-    // Image click handler
-    document.addEventListener('click', (e) => {
-      if (!editing) return;
-      const container = e.target.closest('[data-img-id]');
-      if (!container) return;
-      e.preventDefault();
-      e.stopPropagation();
-      activeImgContainer = container;
-      imgPicker.click();
-    });
-
-    imgPicker.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file || !activeImgContainer) return;
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = activeImgContainer.querySelector('img');
-        if (img) {
-          img.src = ev.target.result;
-          // Flash the saved indicator
-          editSaved.textContent = 'Image replaced';
-          editSaved.classList.add('show');
-          setTimeout(() => {
-            editSaved.classList.remove('show');
-            editSaved.textContent = 'Changes saved';
-          }, 2000);
-        }
-      };
-      reader.readAsDataURL(file);
-      imgPicker.value = '';
-    });
-
-    function saveEdits() {
-      // Save text
-      const edits = {};
-      document.querySelectorAll('[data-editable]').forEach(el => {
-        edits[el.getAttribute('data-editable')] = el.innerHTML;
-      });
-      localStorage.setItem('mb-edits', JSON.stringify(edits));
-
-      // Save images (only ones that changed from original)
-      const imgEdits = {};
-      document.querySelectorAll('[data-img-id]').forEach(container => {
-        const img = container.querySelector('img');
-        const id = container.getAttribute('data-img-id');
-        const original = img.getAttribute('data-original-src');
-        if (img && img.src !== new URL(original, location.href).href) {
-          imgEdits[id] = img.src;
-        }
-      });
-      if (Object.keys(imgEdits).length > 0) {
-        localStorage.setItem('mb-img-edits', JSON.stringify(imgEdits));
-      } else {
-        localStorage.removeItem('mb-img-edits');
-      }
-
-      editSaved.textContent = 'Changes saved';
-      editSaved.classList.add('show');
-      setTimeout(() => editSaved.classList.remove('show'), 3000);
-    }
-
-    function exportHTML() {
-      // Clone the entire document
-      const clone = document.documentElement.cloneNode(true);
-
-      // Bake current text edits into the clone
-      clone.querySelectorAll('[data-editable]').forEach(el => {
-        const src = document.querySelector(`[data-editable="${el.getAttribute('data-editable')}"]`);
-        if (src) el.innerHTML = src.innerHTML;
-        el.removeAttribute('contenteditable');
-      });
-
-      // Bake current image sources into the clone
-      clone.querySelectorAll('[data-img-id]').forEach(container => {
-        const id = container.getAttribute('data-img-id');
-        const srcContainer = document.querySelector(`[data-img-id="${id}"]`);
-        if (srcContainer) {
-          const srcImg = srcContainer.querySelector('img');
-          const cloneImg = container.querySelector('img');
-          if (srcImg && cloneImg) cloneImg.setAttribute('src', srcImg.src);
-        }
-        // Remove edit overlay
-        const overlay = container.querySelector('.img-edit-overlay');
-        if (overlay) overlay.remove();
-      });
-
-      // Remove edit-mode UI elements
-      ['#editToggle', '#editBar', '#editSaved', '#imgPicker'].forEach(sel => {
-        const el = clone.querySelector(sel);
-        if (el) el.remove();
-      });
-
-      // Build the HTML string
-      const html = '<!DOCTYPE html>\n<html' +
-        (clone.getAttribute('lang') ? ' lang="' + clone.getAttribute('lang') + '"' : '') +
-        '>\n' + clone.innerHTML + '\n</html>';
-
-      // Trigger download
-      const blob = new Blob([html], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      a.click();
-      URL.revokeObjectURL(url);
-
-      editSaved.textContent = 'HTML exported!';
-      editSaved.classList.add('show');
-      setTimeout(() => editSaved.classList.remove('show'), 3000);
-    }
-
-    function resetEdits() {
-      if (!confirm('Reset all edits to original? This cannot be undone.')) return;
-      localStorage.removeItem('mb-edits');
-      localStorage.removeItem('mb-img-edits');
-      location.reload();
-    }
-
-    // Restore saved text edits on load
-    const saved = localStorage.getItem('mb-edits');
-    if (saved) {
-      const edits = JSON.parse(saved);
-      Object.entries(edits).forEach(([id, html]) => {
-        const el = document.querySelector(`[data-editable="${id}"]`);
-        if (el) el.innerHTML = html;
-      });
-    }
-
-    // Restore saved image edits on load
-    const savedImgs = localStorage.getItem('mb-img-edits');
-    if (savedImgs) {
-      const imgEdits = JSON.parse(savedImgs);
-      Object.entries(imgEdits).forEach(([id, src]) => {
-        const container = document.querySelector(`[data-img-id="${id}"]`);
-        if (container) {
-          const img = container.querySelector('img');
-          if (img) img.src = src;
-        }
-      });
-    }
   </script>
+
+
 
 </body>
 </html>
