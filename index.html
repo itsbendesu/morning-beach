@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Beach &mdash; Galiano Island</title>
+  <meta name="description" content="House guide for Morning Beach, a waterfront home on Galiano Island, BC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #F6F4EF;
+      --cream-dark: #EDE9E1;
+      --ink: #1C1C1A;
+      --ink-soft: #3D3D38;
+      --ink-muted: #7A7A72;
+      --ink-faint: #AEAEA6;
+      --sage: #5E7258;
+      --sage-light: #E6EBE4;
+      --white: #FFFFFF;
+      --serif: 'Fraunces', serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--cream);
+      font-size: 16px;
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---- NAV ---- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(24px, 4vw, 56px);
+      height: 72px;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav.is-scrolled {
+      background: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      transition: color 0.5s;
+    }
+    .nav.is-scrolled .nav-logo { color: var(--ink); }
+    .nav-menu { display: flex; gap: 36px; list-style: none; }
+    .nav-menu a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.5s;
+    }
+    .nav.is-scrolled .nav-menu a { color: var(--ink-muted); }
+    .nav-menu a:hover { color: var(--white); }
+    .nav.is-scrolled .nav-menu a:hover { color: var(--ink); }
+
+    .nav-burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+    .nav-burger span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--white);
+      transition: all 0.4s;
+    }
+    .nav.is-scrolled .nav-burger span { background: var(--ink); }
+    .nav-burger span:nth-child(1) { top: 0; }
+    .nav-burger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    .nav-burger span:nth-child(3) { bottom: 0; }
+
+    /* Mobile menu overlay */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .nav-overlay.open { opacity: 1; pointer-events: all; }
+    .nav-overlay a {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--ink);
+      transition: color 0.3s;
+    }
+    .nav-overlay a:hover { color: var(--sage); }
+    .nav-overlay-close {
+      position: absolute;
+      top: 24px;
+      right: clamp(24px, 4vw, 56px);
+      background: none;
+      border: none;
+      font-size: 32px;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at center 70%,
+        rgba(0,0,0,0.1) 0%,
+        rgba(0,0,0,0.4) 100%
+      );
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+
+    /* ---- SECTION PRIMITIVES ---- */
+    .pad { padding: clamp(80px, 12vw, 160px) clamp(24px, 4vw, 56px); }
+    .pad-sm { padding: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 56px); }
+    .max-w { max-width: 1280px; margin: 0 auto; }
+    .max-text { max-width: 620px; }
+    .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+    /* ---- TYPOGRAPHY ---- */
+    .t-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .t-display {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .t-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .t-subheading {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .t-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+    .t-lead {
+      font-size: clamp(17px, 1.8vw, 21px);
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--ink-soft);
+    }
+
+    /* ---- PARALLAX IMAGE SECTIONS ---- */
+    .img-full {
+      width: 100%;
+      height: 75vh;
+      min-height: 400px;
+      max-height: 800px;
+      overflow: hidden;
+      position: relative;
+    }
+    .img-full img {
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform;
+    }
+    .img-full.short { height: 55vh; min-height: 300px; max-height: 600px; }
+
+    /* ---- SPLIT SECTION (image + text) ---- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .split-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .split-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .split-img:hover img { transform: scale(1.03); }
+    .split-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 6vw, 96px) clamp(36px, 5vw, 80px);
+    }
+    .split-text .t-label { margin-bottom: 20px; }
+    .split-text .t-display { margin-bottom: 28px; }
+    .split-text .t-body { margin-bottom: 12px; }
+    .split-text .sig {
+      margin-top: 32px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    /* Dark variant */
+    .dark { background: var(--ink); color: var(--white); }
+    .dark .t-label { color: var(--ink-faint); }
+    .dark .t-display { color: var(--white); }
+    .dark .t-body { color: rgba(255,255,255,0.6); }
+    .dark .t-heading { color: var(--white); }
+    .dark .t-subheading { color: rgba(255,255,255,0.85); }
+    .dark .t-lead { color: rgba(255,255,255,0.55); }
+    .dark .sig { color: rgba(255,255,255,0.35); }
+
+    /* ---- MOSAIC GALLERY ---- */
+    .mosaic {
+      display: grid;
+      gap: 6px;
+    }
+    .mosaic-3 { grid-template-columns: repeat(3, 1fr); }
+    .mosaic-2 { grid-template-columns: 1fr 1fr; }
+    .mosaic-featured { grid-template-columns: 1.3fr 0.7fr; }
+    .mosaic-featured-r { grid-template-columns: 0.7fr 1.3fr; }
+    .mosaic-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .mosaic-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mosaic-item:hover img { transform: scale(1.04); }
+    .mosaic-tall { min-height: clamp(350px, 50vw, 550px); }
+    .mosaic-med { min-height: clamp(250px, 35vw, 400px); }
+
+    /* ---- STACKED INFO ---- */
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(0,0,0,0.06);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .info-block {
+      background: var(--cream);
+      padding: clamp(32px, 4vw, 56px);
+    }
+    .info-block .t-subheading { margin-bottom: 12px; }
+    .info-block .t-body { font-size: 15px; }
+
+    /* Dark info variant */
+    .dark .info-row { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.06); }
+    .dark .info-block { background: var(--ink); }
+
+    /* ---- WIFI ---- */
+    .wifi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 20px;
+      background: var(--sage);
+      color: var(--white);
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: var(--sans);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .wifi-btn:hover { background: #4e6148; }
+    .wifi-msg {
+      font-size: 13px;
+      color: var(--sage);
+      margin-top: 8px;
+      height: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .wifi-msg.show { opacity: 1; }
+
+    /* ---- DIRECTIONS ---- */
+    .dir-list { list-style: none; counter-reset: steps; }
+    .dir-item {
+      counter-increment: steps;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+    }
+    .dir-item:first-child { border-top: 1px solid rgba(0,0,0,0.08); }
+    .dir-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .dir-num::before { content: counter(steps); }
+    .dir-text { color: var(--ink-soft); line-height: 1.65; }
+
+    /* ---- ROOMS ---- */
+    .room-feature {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
+      margin-bottom: clamp(64px, 8vw, 120px);
+    }
+    .room-feature:last-child { margin-bottom: 0; }
+    .room-feature.flip { direction: rtl; }
+    .room-feature.flip > * { direction: ltr; }
+    .room-feature-img {
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .room-feature-img img {
+      width: 100%;
+      height: clamp(350px, 40vw, 500px);
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .room-feature-img:hover img { transform: scale(1.03); }
+    .room-feature-text .t-subheading { margin-bottom: 12px; }
+    .room-feature-text .t-body { max-width: 420px; }
+
+    /* ---- CHECKLIST ---- */
+    .check-list { list-style: none; }
+    .check-item {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: rgba(255,255,255,0.65);
+      font-size: 16px;
+    }
+    .check-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .check-box {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 3px;
+    }
+
+    /* ---- PLACES ---- */
+    .places {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(0,0,0,0.06);
+    }
+    .place-item {
+      background: var(--cream);
+      padding: clamp(24px, 3vw, 40px);
+    }
+    .place-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .place-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    a.place-item { transition: background 0.3s; }
+    a.place-item:hover { background: var(--cream-dark); }
+    .place-arrow {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: all 0.3s;
+    }
+    a.place-item:hover .place-arrow { opacity: 0.5; transform: translate(0, 0); }
+
+    /* ---- CONTACT ---- */
+    .contact-links {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.3s;
+    }
+    .contact-link:hover { color: var(--white); }
+    .contact-link svg {
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    /* ---- EDIT MODE ---- */
+    .edit-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      padding: 10px 18px;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .edit-toggle:hover { background: #333; }
+    .edit-toggle.active { background: var(--sage); }
+    .edit-toggle .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transition: background 0.3s;
+    }
+    .edit-toggle.active .dot { background: #8FD88A; }
+
+    body.editing [data-editable] {
+      outline: 1.5px dashed rgba(94, 114, 88, 0.3);
+      outline-offset: 4px;
+      border-radius: 3px;
+      cursor: text;
+      transition: outline-color 0.2s;
+    }
+    body.editing [data-editable]:hover {
+      outline-color: rgba(94, 114, 88, 0.6);
+    }
+    body.editing [data-editable]:focus {
+      outline: 2px solid var(--sage);
+      outline-offset: 4px;
+    }
+
+    .edit-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 160px;
+      z-index: 300;
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.3s;
+    }
+    .edit-bar.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .edit-bar button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .edit-bar .btn-save { background: var(--sage); color: var(--white); }
+    .edit-bar .btn-save:hover { background: #4e6148; }
+    .edit-bar .btn-reset { background: var(--white); color: var(--ink); border: 1px solid var(--ink); }
+    .edit-bar .btn-reset:hover { background: #f0f0f0; }
+    .edit-saved {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 400;
+      background: var(--ink);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .edit-saved.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .edit-saved::before {
+      content: '\2713';
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      background: var(--sage);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+
+    /* ---- IMAGE EDIT MODE ---- */
+    body.editing [data-img-id] {
+      position: relative;
+      cursor: pointer;
+    }
+    body.editing [data-img-id]::after {
+      content: 'Click to replace';
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    body.editing [data-img-id]:hover::after {
+      opacity: 1;
+    }
+    /* The ::after needs a positioned parent — for images inside containers */
+    body.editing .split-img,
+    body.editing .mosaic-item,
+    body.editing .room-feature-img,
+    body.editing .hero-bg,
+    body.editing .img-full {
+      position: relative;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 28px clamp(24px, 4vw, 56px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer a { color: rgba(255,255,255,0.35); transition: color 0.3s; }
+    .footer a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ---- REVEAL ANIMATIONS ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 960px) {
+      .nav-menu { display: none; }
+      .nav-burger { display: block; }
+
+      .split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .split-img { min-height: 50vh; max-height: 500px; }
+
+      .info-row { grid-template-columns: 1fr; }
+
+      .mosaic-3, .mosaic-featured, .mosaic-featured-r {
+        grid-template-columns: 1fr;
+      }
+      .mosaic-tall { min-height: 300px; }
+      .mosaic-med { min-height: 250px; }
+
+      .room-feature,
+      .room-feature.flip {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+      .room-feature-img img { height: 300px; }
+
+      .places { grid-template-columns: 1fr; }
+
+      .contact-links { flex-direction: column; gap: 20px; }
+
+      .footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .mosaic-2 { grid-template-columns: 1fr; }
+      .hero-scroll { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">Morning Beach</a>
+    <ul class="nav-menu">
+      <li><a href="#space">The Space</a></li>
+      <li><a href="#arriving">Arriving</a></li>
+      <li><a href="#guide">House Guide</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay">
+    <button class="nav-overlay-close" id="navClose">&times;</button>
+    <a href="#space">The Space</a>
+    <a href="#arriving">Arriving</a>
+    <a href="#guide">House Guide</a>
+    <a href="#explore">Explore</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <header class="hero">
+    <div class="hero-bg">
+      <img src="img/hero-sunset.jpg" alt="Sunset over the water from Morning Beach" loading="eager">
+    </div>
+    <div class="hero-text">
+      <h1 class="hero-title">Morning<br>Beach</h1>
+      <p class="hero-sub">Galiano Island, BC</p>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ====== WELCOME ====== -->
+  <section class="split">
+    <div class="split-text" id="welcome">
+      <div class="reveal">
+        <p class="t-label">Welcome</p>
+        <h2 class="t-display">Make yourself<br>at home</h2>
+        <p class="t-body">Morning Beach is our family's waterfront retreat on Galiano Island, one of BC's Southern Gulf Islands. We're so happy you're here.</p>
+        <p class="t-body">This guide should have everything you need to settle in&mdash;from getting here to the WiFi password to where to find the best tacos on the island. For anything it doesn't cover, just give us a call.</p>
+        <p class="sig">Ben, Emily, Nora &amp; Molly</p>
+      </div>
+    </div>
+    <div class="split-img">
+      <img src="img/exterior.jpg" alt="Morning Beach house surrounded by gardens" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ====== THE SPACE ====== -->
+  <section class="pad" id="space">
+    <div class="max-w">
+      <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
+        <p class="t-label">The Space</p>
+        <h2 class="t-display">Room to breathe</h2>
+        <p class="t-lead" style="margin-top: 20px;">Four bedrooms, four bathrooms, a sun-drenched loft, and direct beach access through the garden.</p>
+      </div>
+
+      <div class="mosaic mosaic-featured reveal" style="margin-bottom: 6px;">
+        <div class="mosaic-item mosaic-tall">
+          <img src="img/living-room.jpg" alt="Living room with wood stove" loading="lazy">
+        </div>
+        <div class="mosaic-item mosaic-tall">
+          <img src="img/wood-stove.jpg" alt="Reading chair by the wood stove" loading="lazy">
+        </div>
+      </div>
+      <div class="mosaic mosaic-3 reveal" style="margin-bottom: 6px;">
+        <div class="mosaic-item mosaic-med">
+          <img src="img/kitchen.jpg" alt="Country kitchen" loading="lazy">
+        </div>
+        <div class="mosaic-item mosaic-med">
+          <img src="img/dining.jpg" alt="Dining area" loading="lazy">
+        </div>
+        <div class="mosaic-item mosaic-med">
+          <img src="img/landing.jpg" alt="Upstairs landing" loading="lazy">
+        </div>
+      </div>
+      <div class="mosaic mosaic-featured-r reveal">
+        <div class="mosaic-item mosaic-tall">
+          <img src="img/loft.jpg" alt="Upstairs loft with skylight" loading="lazy">
+        </div>
+        <div class="mosaic-item mosaic-tall">
+          <img src="img/loft-wide.jpg" alt="Loft living area" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BEDROOMS ====== -->
+  <section class="pad" style="background: var(--cream-dark);">
+    <div class="max-w">
+      <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
+        <p class="t-label">Bedrooms</p>
+        <h2 class="t-display">Four bedrooms,<br>two floors</h2>
+      </div>
+
+      <div class="room-feature reveal">
+        <div class="room-feature-img">
+          <img src="img/bedroom-master.jpg" alt="Master bedroom" loading="lazy">
+        </div>
+        <div class="room-feature-text">
+          <h3 class="t-subheading">Master Bedroom</h3>
+          <p class="t-body">Upstairs with vaulted wood ceilings, a rocking chair you'll have a hard time leaving, and windows that look straight into the forest canopy. Queen bed.</p>
+        </div>
+      </div>
+
+      <div class="room-feature flip reveal">
+        <div class="room-feature-img">
+          <img src="img/bedroom-queen.jpg" alt="Garden bedroom" loading="lazy">
+        </div>
+        <div class="room-feature-text">
+          <h3 class="t-subheading">Garden Bedroom</h3>
+          <p class="t-body">On the main floor with French doors that open right onto the garden. Queen bed, and beautiful morning light from the east.</p>
+        </div>
+      </div>
+
+      <div class="room-feature reveal">
+        <div class="room-feature-img">
+          <img src="img/bunk-room.jpg" alt="Bunk room" loading="lazy">
+        </div>
+        <div class="room-feature-text">
+          <h3 class="t-subheading">Bunk Room</h3>
+          <p class="t-body">A double below and single above, with French doors to the garden. Works well for kids or an extra couple looking for their own space.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ARRIVING ====== -->
+  <section class="split" id="arriving">
+    <div class="split-img">
+      <img src="img/garden-wide.jpg" alt="Garden and house from the driveway" loading="lazy">
+    </div>
+    <div class="split-text">
+      <div class="reveal">
+        <p class="t-label">Arriving</p>
+        <h2 class="t-display">Getting here</h2>
+        <p class="t-body" style="margin-bottom: 32px;">1022 Ellis Road, Galiano Island</p>
+        <ol class="dir-list">
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">After leaving the ferry, head northwest on Sturdies Bay Road for 3km until you reach the junction. You'll see the Hummingbird Pub on your right.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto Porlier Pass Rd and drive 400m until you reach Ellis Road (signs for golf course).</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto Ellis Road and drive 1km. The road turns to dirt after 600m.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Turn right onto 1022 Ellis Road (marked). Just after a shore access&mdash;you'll see a small parking area.</span></li>
+          <li class="dir-item"><span class="dir-num"></span><span class="dir-text">Go 200m down the lane until you reach the house. You've made it.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CHECK-IN ====== -->
+  <div class="info-row">
+    <div class="info-block reveal">
+      <h3 class="t-subheading">The Key</h3>
+      <p class="t-body">You'll find a lock box hanging on the door handle at the side entrance. The code is <strong>6587</strong>. The key inside unlocks the same door.</p>
+    </div>
+    <div class="info-block reveal reveal-delay-1">
+      <h3 class="t-subheading">Hot Water</h3>
+      <p class="t-body">There's a breaker panel to the left as you come in. Check that breaker <strong>#42</strong> is switched on&mdash;that's the hot water heater, and we sometimes turn it off when we're away for a while.</p>
+    </div>
+    <div class="info-block reveal reveal-delay-2">
+      <h3 class="t-subheading">Water Main</h3>
+      <p class="t-body">If you notice a stair "missing" to your right when you come in, it means the water main is off. Just reach inside the gap, turn the handle 90&deg;, and pop the stair back in place. You should hear the water start moving through the pipes.</p>
+    </div>
+  </div>
+
+  <!-- ====== HOUSE GUIDE ====== -->
+  <section class="pad" id="guide">
+    <div class="max-w">
+      <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
+        <p class="t-label">House Guide</p>
+        <h2 class="t-display">A few things<br>worth knowing</h2>
+      </div>
+    </div>
+
+    <div class="info-row" style="border-top: none;">
+      <div class="info-block reveal">
+        <h3 class="t-subheading">WiFi</h3>
+        <p class="t-body">Network: <strong>MooreHull</strong></p>
+        <button class="wifi-btn" onclick="copyWifi(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          morning-beach
+        </button>
+        <div class="wifi-msg">Copied to clipboard</div>
+      </div>
+      <div class="info-block reveal reveal-delay-1">
+        <h3 class="t-subheading">Water</h3>
+        <p class="t-body">The water comes from a well on the property and is great for drinking. It's a precious resource on Galiano, so we'd appreciate you being mindful&mdash;quick showers, and keeping laundry to a minimum goes a long way.</p>
+      </div>
+      <div class="info-block reveal reveal-delay-2">
+        <h3 class="t-subheading">Septic</h3>
+        <p class="t-body">We're on a sensitive septic system, so please stick to flushing only the expected and try to keep food scraps out of the sink. Your cooperation keeps everything running smoothly.</p>
+      </div>
+    </div>
+    <div class="info-row" style="border-top: none;">
+      <div class="info-block reveal">
+        <h3 class="t-subheading">Heat</h3>
+        <p class="t-body">The electric heater thermostats will be turned down to 10&deg; when you arrive. The wood stove is the real star&mdash;it'll keep the whole place cozy. Just use wood from the stack next to the bunkie (the stuff under the shelter isn't dry yet).</p>
+      </div>
+      <div class="info-block reveal reveal-delay-1">
+        <h3 class="t-subheading">BBQ</h3>
+        <p class="t-body">There's a BBQ at the side of the cabin with a spare propane tank beside it. If you end up switching to the spare, just drop us a note so we can plan to refill. And please give the grill a clean when you're done.</p>
+      </div>
+      <div class="info-block reveal reveal-delay-2">
+        <h3 class="t-subheading">Recycling &amp; Garbage</h3>
+        <p class="t-body">The big blue container under the espresso machine is for recycling&mdash;once it's full, you can sort it into the bins in the shelter behind the house. For garbage, please take it off-island with you, or drop it at the Corner Store on Saturdays between 10 and 2 for a small fee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== OUTDOORS ====== -->
+  <div class="mosaic mosaic-2">
+    <div class="mosaic-item mosaic-tall">
+      <img src="img/porch.jpg" alt="Porch looking out to the garden" loading="lazy">
+    </div>
+    <div class="mosaic-item mosaic-tall">
+      <img src="img/porch-seating.jpg" alt="Covered porch seating" loading="lazy">
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-block reveal">
+      <h3 class="t-subheading">The Shoreline</h3>
+      <p class="t-body">The property is low-bank waterfront, which is beautiful but fragile. Please use the gate to get down to the beach and stay well away from the edge. The areas that look wild are zones we're actively planting to restore the root systems that hold the bank together.</p>
+    </div>
+    <div class="info-block reveal reveal-delay-1">
+      <h3 class="t-subheading">Outdoor Shower</h3>
+      <p class="t-body">A great way to rinse off sandy feet. Make sure the water is turned on at the side of the house and the propane tank is on&mdash;the hot water kicks in automatically. Use the yellow lever inside the stall. Please turn the water off at the house each night, just in case.</p>
+    </div>
+    <div class="info-block reveal reveal-delay-2">
+      <h3 class="t-subheading">The Bunkie</h3>
+      <p class="t-body">A place for the young, the beleaguered, or the poorly behaved. It's finally finished and sleeps 2&ndash;3 kids comfortably up in the loft. Keys are in the bowl near the side entrance, under the board games.</p>
+    </div>
+  </div>
+
+  <!-- ====== ISLAND IMAGES ====== -->
+  <div class="mosaic mosaic-3">
+    <div class="mosaic-item mosaic-tall">
+      <img src="img/deck.jpg" alt="Rocking chairs on the upper deck" loading="lazy">
+    </div>
+    <div class="mosaic-item mosaic-tall">
+      <img src="img/garden-ocean.jpg" alt="Garden looking toward the ocean" loading="lazy">
+    </div>
+    <div class="mosaic-item mosaic-tall">
+      <img src="img/beach.jpg" alt="The beach at low tide" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ====== EXPLORE ====== -->
+  <section class="pad" id="explore">
+    <div class="max-w">
+      <div class="center max-text reveal" style="margin-bottom: clamp(48px, 6vw, 80px);">
+        <p class="t-label">Explore</p>
+        <h2 class="t-display">Island favourites</h2>
+        <p class="t-lead" style="margin-top: 16px;">There are pamphlets in the basket by the door, but honestly the best way to find out what's happening is to check the Daystar Market bulletin board or just ask a local. Here are some of our family's go-tos.</p>
+      </div>
+    </div>
+    <div class="places reveal">
+      <a href="https://www.google.com/maps/search/Pilgrimme+restaurant+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Pilgrimme<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Fine dining with a farm-to-table ethos. Our top pick for a special dinner.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Lola+restaurant+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Lola's<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Relaxed dinner spot. Great for families.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Max+Moritz+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Max &amp; Moritz<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Tacos and ice cream at the Marina. A must.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Sturdies+Bay+Bakery+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Sturdies Bay Bakery<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Excellent sandwiches and baked goods near the ferry.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Pink+Geranium+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Pink Geranium<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">A lovely lunch spot.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Corner+Store+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Corner Store<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Candy and essentials. Saturday garbage drop-off 10&ndash;2.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Galiano+Golf+Course+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Galiano Golf Course<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Sweet 9-hole course just down the road.</div>
+      </a>
+      <a href="https://www.google.com/maps/search/Galiano+Island+Community+Library+Galiano+Island+BC" target="_blank" rel="noopener" class="place-item">
+        <div class="place-name">Tennis Courts<svg class="place-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        <div class="place-desc">Cedar-plank courts behind the library. A Galiano original.</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== FULL IMAGE ====== -->
+  <div class="img-full short">
+    <img src="img/living-room-2.jpg" alt="Living room from another angle" loading="lazy">
+  </div>
+
+  <!-- ====== DEPARTURE ====== -->
+  <section class="dark pad">
+    <div class="max-w">
+      <div class="reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 96px); align-items: start;" id="departure-grid">
+        <div>
+          <p class="t-label">Departure</p>
+          <h2 class="t-display">Before you leave</h2>
+          <p class="t-body" style="margin-top: 20px;">We really appreciate you taking care of our place. If you have time for a quick run-through before you head out, it makes a big difference for the next guests (and for us).</p>
+        </div>
+        <div>
+          <ul class="check-list">
+            <li class="check-item"><span class="check-box"></span>Close all windows (leave 1&ndash;2 upstairs cracked in summer)</li>
+            <li class="check-item"><span class="check-box"></span>Turn off fans &amp; set thermostats to 10&deg;</li>
+            <li class="check-item"><span class="check-box"></span>If you have time, run laundry through&mdash;otherwise just strip the beds and hang towels to prevent mildew</li>
+            <li class="check-item"><span class="check-box"></span>Wipe down bathrooms &amp; empty garbage</li>
+            <li class="check-item"><span class="check-box"></span>There's a vacuum in the bunk room if you're able to do a quick once-over</li>
+            <li class="check-item"><span class="check-box"></span>Bring in outside cushions</li>
+            <li class="check-item"><span class="check-box"></span>Take garbage &amp; sort recycling behind house</li>
+            <li class="check-item"><span class="check-box"></span>Lock all windows and doors</li>
+            <li class="check-item"><span class="check-box"></span>Sign the guest book</li>
+            <li class="check-item"><span class="check-box"></span>Replace keys where you found them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section class="dark pad" id="contact" style="padding-top: 0;">
+    <div class="max-w reveal">
+      <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: clamp(64px, 8vw, 120px);">
+        <p class="t-label">Contact</p>
+        <h2 class="t-display">Need anything?</h2>
+        <p class="t-lead" style="margin-top: 16px; max-width: 460px;">Don't hesitate to reach out. We're always happy to help, and we love hearing how your stay is going.</p>
+        <div class="contact-links">
+          <a href="tel:2505896587" class="contact-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            250-589-6587
+          </a>
+          <a href="mailto:itsbenmoore@gmail.com" class="contact-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            itsbenmoore@gmail.com
+          </a>
+        </div>
+        <p class="t-body" style="margin-top: 48px; font-size: 14px; color: rgba(255,255,255,0.25);">Emergency &middot; Zeus &ldquo;Captain Galiano&rdquo; 250-539-8019 &middot; Gord Reimer (arborist) 250-539-8009</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>Morning Beach &middot; 1022 Ellis Road, Galiano Island, BC</span>
+    <a href="https://www.homeexchange.com/homes/view/2126742" target="_blank" rel="noopener">HomeExchange</a>
+  </footer>
+
+  <!-- EDIT MODE UI -->
+  <button class="edit-toggle" id="editToggle">
+    <span class="dot"></span>
+    <span id="editLabel">Edit</span>
+  </button>
+  <div class="edit-bar" id="editBar">
+    <button class="btn-save" onclick="saveEdits()">Save changes</button>
+    <button class="btn-reset" onclick="resetEdits()">Reset</button>
+  </div>
+  <div class="edit-saved" id="editSaved">Changes saved</div>
+  <input type="file" id="imgPicker" accept="image/*" style="display:none">
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile nav
+    const burger = document.getElementById('navBurger');
+    const overlay = document.getElementById('navOverlay');
+    const navClose = document.getElementById('navClose');
+    burger.addEventListener('click', () => overlay.classList.add('open'));
+    navClose.addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => overlay.classList.remove('open'))
+    );
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }),
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    );
+    reveals.forEach(el => io.observe(el));
+
+    // Parallax on full images
+    const parallaxEls = document.querySelectorAll('.img-full img');
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      window.addEventListener('scroll', () => {
+        parallaxEls.forEach(img => {
+          const rect = img.parentElement.getBoundingClientRect();
+          const speed = 0.15;
+          const yPos = -(rect.top * speed);
+          img.style.transform = `translateY(${yPos}px)`;
+        });
+      }, { passive: true });
+    }
+
+    // WiFi copy
+    function copyWifi(btn) {
+      navigator.clipboard.writeText('morning-beach').then(() => {
+        const msg = btn.nextElementSibling;
+        msg.classList.add('show');
+        setTimeout(() => msg.classList.remove('show'), 2500);
+      });
+    }
+
+    // ---- EDIT MODE ----
+    // Tag all editable text elements
+    const editableSelectors = [
+      '.t-display', '.t-heading', '.t-subheading', '.t-body', '.t-lead', '.t-label',
+      '.hero-title', '.hero-sub',
+      '.sig', '.dir-text', '.check-item', '.place-desc',
+      '.place-name'
+    ];
+    let editId = 0;
+    editableSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (el.tagName === 'BUTTON' || el.closest('button')) return;
+        el.setAttribute('data-editable', 'e-' + editId++);
+      });
+    });
+
+    // Tag all content images
+    let imgId = 0;
+    const imgContainerSelectors = [
+      '.hero-bg', '.split-img', '.mosaic-item', '.room-feature-img', '.img-full'
+    ];
+    imgContainerSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(container => {
+        const img = container.querySelector('img');
+        if (img) {
+          const id = 'img-' + imgId++;
+          container.setAttribute('data-img-id', id);
+          img.setAttribute('data-original-src', img.getAttribute('src'));
+        }
+      });
+    });
+
+    const editToggle = document.getElementById('editToggle');
+    const editLabel = document.getElementById('editLabel');
+    const editBar = document.getElementById('editBar');
+    const editSaved = document.getElementById('editSaved');
+    const imgPicker = document.getElementById('imgPicker');
+    let editing = false;
+    let activeImgContainer = null;
+
+    editToggle.addEventListener('click', () => {
+      editing = !editing;
+      document.body.classList.toggle('editing', editing);
+      editToggle.classList.toggle('active', editing);
+      editLabel.textContent = editing ? 'Editing' : 'Edit';
+      editBar.classList.toggle('show', editing);
+
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = editing ? 'true' : 'false';
+      });
+    });
+
+    // Image click handler
+    document.addEventListener('click', (e) => {
+      if (!editing) return;
+      const container = e.target.closest('[data-img-id]');
+      if (!container) return;
+      e.preventDefault();
+      e.stopPropagation();
+      activeImgContainer = container;
+      imgPicker.click();
+    });
+
+    imgPicker.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeImgContainer) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = activeImgContainer.querySelector('img');
+        if (img) {
+          img.src = ev.target.result;
+          // Flash the saved indicator
+          editSaved.textContent = 'Image replaced';
+          editSaved.classList.add('show');
+          setTimeout(() => {
+            editSaved.classList.remove('show');
+            editSaved.textContent = 'Changes saved';
+          }, 2000);
+        }
+      };
+      reader.readAsDataURL(file);
+      imgPicker.value = '';
+    });
+
+    function saveEdits() {
+      // Save text
+      const edits = {};
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        edits[el.getAttribute('data-editable')] = el.innerHTML;
+      });
+      localStorage.setItem('mb-edits', JSON.stringify(edits));
+
+      // Save images (only ones that changed from original)
+      const imgEdits = {};
+      document.querySelectorAll('[data-img-id]').forEach(container => {
+        const img = container.querySelector('img');
+        const id = container.getAttribute('data-img-id');
+        const original = img.getAttribute('data-original-src');
+        if (img && img.src !== new URL(original, location.href).href) {
+          imgEdits[id] = img.src;
+        }
+      });
+      if (Object.keys(imgEdits).length > 0) {
+        localStorage.setItem('mb-img-edits', JSON.stringify(imgEdits));
+      } else {
+        localStorage.removeItem('mb-img-edits');
+      }
+
+      editSaved.textContent = 'Changes saved';
+      editSaved.classList.add('show');
+      setTimeout(() => editSaved.classList.remove('show'), 3000);
+    }
+
+    function resetEdits() {
+      if (!confirm('Reset all edits to original? This cannot be undone.')) return;
+      localStorage.removeItem('mb-edits');
+      localStorage.removeItem('mb-img-edits');
+      location.reload();
+    }
+
+    // Restore saved text edits on load
+    const saved = localStorage.getItem('mb-edits');
+    if (saved) {
+      const edits = JSON.parse(saved);
+      Object.entries(edits).forEach(([id, html]) => {
+        const el = document.querySelector(`[data-editable="${id}"]`);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    // Restore saved image edits on load
+    const savedImgs = localStorage.getItem('mb-img-edits');
+    if (savedImgs) {
+      const imgEdits = JSON.parse(savedImgs);
+      Object.entries(imgEdits).forEach(([id, src]) => {
+        const container = document.querySelector(`[data-img-id="${id}"]`);
+        if (container) {
+          const img = container.querySelector('img');
+          if (img) img.src = src;
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
