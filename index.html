@@ -1112,6 +1112,7 @@
   <div class="edit-bar" id="editBar">
     <button class="btn-save" onclick="saveEdits()">Save changes</button>
     <button class="btn-reset" onclick="resetEdits()">Reset</button>
+    <button class="btn-save" onclick="exportHTML()" style="background: var(--ink);">Export HTML</button>
   </div>
   <div class="edit-saved" id="editSaved">Changes saved</div>
   <input type="file" id="imgPicker" accept="image/*" style="display:none">
@@ -1275,6 +1276,56 @@
       }
 
       editSaved.textContent = 'Changes saved';
+      editSaved.classList.add('show');
+      setTimeout(() => editSaved.classList.remove('show'), 3000);
+    }
+
+    function exportHTML() {
+      // Clone the entire document
+      const clone = document.documentElement.cloneNode(true);
+
+      // Bake current text edits into the clone
+      clone.querySelectorAll('[data-editable]').forEach(el => {
+        const src = document.querySelector(`[data-editable="${el.getAttribute('data-editable')}"]`);
+        if (src) el.innerHTML = src.innerHTML;
+        el.removeAttribute('contenteditable');
+      });
+
+      // Bake current image sources into the clone
+      clone.querySelectorAll('[data-img-id]').forEach(container => {
+        const id = container.getAttribute('data-img-id');
+        const srcContainer = document.querySelector(`[data-img-id="${id}"]`);
+        if (srcContainer) {
+          const srcImg = srcContainer.querySelector('img');
+          const cloneImg = container.querySelector('img');
+          if (srcImg && cloneImg) cloneImg.setAttribute('src', srcImg.src);
+        }
+        // Remove edit overlay
+        const overlay = container.querySelector('.img-edit-overlay');
+        if (overlay) overlay.remove();
+      });
+
+      // Remove edit-mode UI elements
+      ['#editToggle', '#editBar', '#editSaved', '#imgPicker'].forEach(sel => {
+        const el = clone.querySelector(sel);
+        if (el) el.remove();
+      });
+
+      // Build the HTML string
+      const html = '<!DOCTYPE html>\n<html' +
+        (clone.getAttribute('lang') ? ' lang="' + clone.getAttribute('lang') + '"' : '') +
+        '>\n' + clone.innerHTML + '\n</html>';
+
+      // Trigger download
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      editSaved.textContent = 'HTML exported!';
       editSaved.classList.add('show');
       setTimeout(() => editSaved.classList.remove('show'), 3000);
     }
