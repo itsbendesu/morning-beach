@@ -544,6 +544,87 @@
     .footer a { color: rgba(255,255,255,0.35); transition: color 0.3s; }
     .footer a:hover { color: rgba(255,255,255,0.6); }
 
+    /* ---- PASSWORD GATE ---- */
+    .pw-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pw-gate.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pw-gate-title {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .pw-gate-sub {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 48px;
+    }
+    .pw-gate-form {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .pw-gate-input {
+      flex: 1;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .pw-gate-input::placeholder { color: rgba(255,255,255,0.25); }
+    .pw-gate-input:focus { border-color: rgba(255,255,255,0.3); }
+    .pw-gate-input.error {
+      border-color: #c0564b;
+      animation: shake 0.4s ease-in-out;
+    }
+    .pw-gate-btn {
+      padding: 14px 22px;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .pw-gate-btn:hover { background: #4e6148; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(4px); }
+    }
+
     /* ---- REVEAL ANIMATIONS ---- */
     .reveal {
       opacity: 0;
@@ -598,6 +679,16 @@
   </style>
 </head>
 <body>
+
+  <!-- PASSWORD GATE -->
+  <div class="pw-gate" id="pwGate">
+    <h1 class="pw-gate-title">Morning<br>Beach</h1>
+    <p class="pw-gate-sub">Galiano Island, BC</p>
+    <form class="pw-gate-form" id="pwForm" onsubmit="return checkPw(event)">
+      <input class="pw-gate-input" id="pwInput" type="password" placeholder="Enter password" autocomplete="off" autofocus>
+      <button class="pw-gate-btn" type="submit">Enter</button>
+    </form>
+  </div>
 
   <!-- NAV -->
   <nav class="nav" id="nav">
@@ -959,6 +1050,25 @@
   </footer>
 
   <script>
+    // Password gate
+    function checkPw(e) {
+      e.preventDefault();
+      const input = document.getElementById('pwInput');
+      if (input.value.toLowerCase().trim() === 'galiano') {
+        sessionStorage.setItem('mb_auth', '1');
+        document.getElementById('pwGate').classList.add('hide');
+        setTimeout(() => document.getElementById('pwGate').remove(), 700);
+      } else {
+        input.classList.add('error');
+        input.value = '';
+        setTimeout(() => input.classList.remove('error'), 500);
+      }
+      return false;
+    }
+    if (sessionStorage.getItem('mb_auth') === '1') {
+      document.getElementById('pwGate').remove();
+    }
+
     // Nav scroll
     const nav = document.getElementById('nav');
     const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 60);
