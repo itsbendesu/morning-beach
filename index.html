@@ -676,6 +676,134 @@
       .mosaic-2 { grid-template-columns: 1fr; }
       .hero-scroll { display: none; }
     }
+
+    /* ---- EDIT MODE (only active with ?edit in the URL) ---- */
+    .edit-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      padding: 10px 18px;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .edit-toggle:hover { background: #333; }
+    .edit-toggle.active { background: var(--sage); }
+    .edit-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transition: background 0.3s;
+    }
+    .edit-toggle.active .dot { background: #8FD88A; }
+
+    body.editing [data-editable] {
+      outline: 1.5px dashed rgba(94, 114, 88, 0.3);
+      outline-offset: 4px;
+      border-radius: 3px;
+      cursor: text;
+      transition: outline-color 0.2s;
+    }
+    body.editing [data-editable]:hover { outline-color: rgba(94, 114, 88, 0.6); }
+    body.editing [data-editable]:focus { outline: 2px solid var(--sage); outline-offset: 4px; }
+
+    .edit-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 160px;
+      z-index: 300;
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.3s;
+    }
+    .edit-bar.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .edit-bar button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .edit-bar .btn-save { background: var(--sage); color: var(--white); }
+    .edit-bar .btn-save:hover { background: #4e6148; }
+    .edit-bar .btn-export { background: var(--ink); color: var(--white); }
+    .edit-bar .btn-reset { background: var(--white); color: var(--ink); border: 1px solid var(--ink); }
+    .edit-bar .btn-reset:hover { background: #f0f0f0; }
+
+    .edit-saved {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 400;
+      background: var(--ink);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: min(90vw, 520px);
+      text-align: left;
+    }
+    .edit-saved.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .edit-saved::before {
+      content: '\2713';
+      display: inline-block;
+      width: 20px; height: 20px; line-height: 20px;
+      text-align: center;
+      background: var(--sage);
+      border-radius: 50%;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    body.editing [data-img-id] { position: relative; cursor: pointer; }
+    body.editing [data-img-id]::after {
+      content: 'Click to replace';
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    body.editing [data-img-id]:hover::after { opacity: 1; }
+
+    @media (max-width: 700px) {
+      .edit-bar { right: 24px; bottom: 76px; flex-wrap: wrap; justify-content: flex-end; }
+    }
   </style>
 </head>
 <body>
@@ -1091,6 +1219,13 @@
       }
       return false;
     }
+    // Keep a copy of the gate markup and where it sat — Export needs both,
+    // because the gate is removed from the DOM once you're through it.
+    (function () {
+      var g = document.getElementById('pwGate');
+      window.__pwGateHTML = g ? g.outerHTML : '';
+      window.__pwGateIndex = g ? Array.prototype.indexOf.call(document.body.childNodes, g) : -1;
+    })();
     if (sessionStorage.getItem('mb_auth') === '1') {
       document.getElementById('pwGate').remove();
     }
@@ -1146,6 +1281,274 @@
   </script>
 
 
+  <!-- ====== EDIT MODE ======
+       Dormant unless the URL carries ?edit — guests never see any of this.
+       Visit  https://morning-beach.vercel.app/?edit  to turn it on. -->
+  <script>
+  (function () {
+    if (!new URLSearchParams(location.search).has('edit')) return;
+
+    // Copy that can be edited. Elements are tagged at runtime so the
+    // source HTML stays clean — nothing to hand-maintain when sections change.
+    var EDITABLE = [
+      '.t-label', '.t-display', '.t-lead', '.t-body', '.t-subheading', '.sig',
+      '.dir-text', '.place-desc', '.hero-title', '.hero-sub',
+      '.pw-gate-title', '.pw-gate-sub', '.footer span'
+    ];
+    // These hold an icon or checkbox alongside their text, so only the
+    // text itself gets wrapped and made editable.
+    var WRAP = ['.check-item', '.place-name', '.contact-link'];
+
+    var STORE_TEXT = 'mb-edits', STORE_IMG = 'mb-img-edits';
+    var originalSrc = {};
+
+    // A stable-ish id from the element's position in the document.
+    function domPath(el) {
+      var parts = [];
+      while (el && el !== document.body && el.parentElement) {
+        var p = el.parentElement;
+        var same = Array.prototype.filter.call(p.children, function (c) {
+          return c.tagName === el.tagName;
+        });
+        parts.unshift(el.tagName.toLowerCase() + (same.length > 1 ? ':' + (same.indexOf(el) + 1) : ''));
+        el = p;
+      }
+      return parts.join('>');
+    }
+
+    function tagEverything() {
+      // Wrap loose text next to icons/checkboxes
+      WRAP.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (host) {
+          Array.prototype.slice.call(host.childNodes).forEach(function (node) {
+            if (node.nodeType === 3 && node.textContent.trim()) {
+              var span = document.createElement('span');
+              span.setAttribute('data-txt', '');
+              span.textContent = node.textContent;
+              host.replaceChild(span, node);
+            }
+          });
+        });
+      });
+      var all = [];
+      EDITABLE.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) { all.push(el); });
+      });
+      WRAP.forEach(function (sel) {
+        document.querySelectorAll(sel + ' > span').forEach(function (el) {
+          if (!el.classList.contains('check-box') && !el.querySelector('svg')) all.push(el);
+        });
+      });
+      all.forEach(function (el) {
+        if (!el.hasAttribute('data-editable')) el.setAttribute('data-editable', domPath(el));
+      });
+
+      document.querySelectorAll('img').forEach(function (img) {
+        var box = img.parentElement;
+        if (!box || box.hasAttribute('data-img-id')) return;
+        var id = domPath(img);
+        box.setAttribute('data-img-id', id);
+        originalSrc[id] = img.getAttribute('src');
+      });
+      return all.length;
+    }
+
+    var count = tagEverything();
+
+    // Reveal-on-scroll would otherwise hide half the copy while editing.
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+
+    // ---- UI (injected, so it never exists in the normal view) ----
+    var ui = document.createElement('div');
+    ui.innerHTML =
+      '<button class="edit-toggle" id="editToggle"><span class="dot"></span><span id="editLabel">Edit</span></button>' +
+      '<div class="edit-bar" id="editBar">' +
+        '<button class="btn-save" id="btnSave">Save</button>' +
+        '<button class="btn-export" id="btnExport">Export HTML</button>' +
+        '<button class="btn-reset" id="btnReset">Reset</button>' +
+      '</div>' +
+      '<div class="edit-saved" id="editSaved">Changes saved</div>' +
+      '<input type="file" id="imgPicker" accept="image/*" style="display:none">';
+    while (ui.firstChild) document.body.appendChild(ui.firstChild);
+
+    var editToggle = document.getElementById('editToggle'),
+        editLabel  = document.getElementById('editLabel'),
+        editBar    = document.getElementById('editBar'),
+        editSaved  = document.getElementById('editSaved'),
+        imgPicker  = document.getElementById('imgPicker');
+    var editing = false, activeImgBox = null, saveTimer = null;
+
+    function toast(msg, ms) {
+      editSaved.textContent = msg;
+      editSaved.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function () { editSaved.classList.remove('show'); }, ms || 3000);
+    }
+
+    editToggle.addEventListener('click', function () {
+      editing = !editing;
+      document.body.classList.toggle('editing', editing);
+      editToggle.classList.toggle('active', editing);
+      editLabel.textContent = editing ? 'Editing' : 'Edit';
+      editBar.classList.toggle('show', editing);
+      document.querySelectorAll('[data-editable]').forEach(function (el) {
+        el.contentEditable = editing ? 'true' : 'false';
+      });
+      if (editing) toast(count + ' editable blocks — click any text to change it', 4000);
+    });
+
+    // Autosave so nothing is lost between explicit saves
+    document.addEventListener('input', function (e) {
+      if (!editing || !e.target.closest('[data-editable]')) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () { saveEdits(true); }, 800);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!editing) return;
+      var box = e.target.closest('[data-img-id]');
+      if (!box) return;
+      e.preventDefault();
+      activeImgBox = box;
+      imgPicker.click();
+    });
+
+    imgPicker.addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (!file || !activeImgBox) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var img = activeImgBox.querySelector('img');
+        if (img) { img.src = ev.target.result; saveEdits(true); toast('Image replaced'); }
+      };
+      reader.readAsDataURL(file);
+      imgPicker.value = '';
+    });
+
+    function saveEdits(quiet) {
+      var edits = {};
+      document.querySelectorAll('[data-editable]').forEach(function (el) {
+        edits[el.getAttribute('data-editable')] = el.innerHTML;
+      });
+      localStorage.setItem(STORE_TEXT, JSON.stringify(edits));
+
+      var imgEdits = {};
+      document.querySelectorAll('[data-img-id]').forEach(function (box) {
+        var img = box.querySelector('img');
+        if (img && img.getAttribute('src').indexOf('data:') === 0) {
+          imgEdits[box.getAttribute('data-img-id')] = img.getAttribute('src');
+        }
+      });
+      if (Object.keys(imgEdits).length) localStorage.setItem(STORE_IMG, JSON.stringify(imgEdits));
+      else localStorage.removeItem(STORE_IMG);
+
+      if (!quiet) toast('Changes saved to this browser');
+    }
+
+    function resetEdits() {
+      if (!confirm('Discard all local edits and reload the published copy?')) return;
+      localStorage.removeItem(STORE_TEXT);
+      localStorage.removeItem(STORE_IMG);
+      location.reload();
+    }
+
+    function exportHTML() {
+      var clone = document.documentElement.cloneNode(true);
+
+      // Strip the runtime-only editing scaffolding
+      ['#editToggle', '#editBar', '#editSaved', '#imgPicker'].forEach(function (sel) {
+        var el = clone.querySelector(sel);
+        if (el) el.remove();
+      });
+      clone.querySelectorAll('[contenteditable]').forEach(function (el) {
+        el.removeAttribute('contenteditable');
+      });
+      clone.querySelectorAll('[data-editable]').forEach(function (el) {
+        el.removeAttribute('data-editable');
+      });
+      clone.querySelectorAll('[data-img-id]').forEach(function (el) {
+        el.removeAttribute('data-img-id');
+      });
+      // Unwrap the spans we added around bare text, so the source stays as it was
+      clone.querySelectorAll('span[data-txt]').forEach(function (el) {
+        el.replaceWith(document.createTextNode(el.textContent));
+      });
+      // Don't bake in transient view state
+      clone.querySelectorAll('.reveal.in').forEach(function (el) { el.classList.remove('in'); });
+      var cbody = clone.querySelector('body');
+      if (cbody) cbody.classList.remove('editing');
+      var cnav = clone.querySelector('#nav');
+      if (cnav) cnav.classList.remove('is-scrolled');
+      clone.querySelectorAll('.img-full img').forEach(function (i) { i.style.transform = ''; });
+
+      // Keep relative image paths; only carry over genuinely replaced images
+      var swapped = 0;
+      clone.querySelectorAll('img').forEach(function (cimg, i) {
+        var live = document.querySelectorAll('img')[i];
+        if (!live) return;
+        var src = live.getAttribute('src');
+        if (src.indexOf('data:') === 0) { cimg.setAttribute('src', src); swapped++; }
+        else {
+          var id = live.parentElement && live.parentElement.getAttribute('data-img-id');
+          cimg.setAttribute('src', (id && originalSrc[id]) || src);
+        }
+      });
+
+      // The password gate is removed from the DOM once you're through it
+      if (!clone.querySelector('#pwGate') && window.__pwGateHTML) {
+        var cb = clone.querySelector('body');
+        if (cb) {
+          var holder = document.createElement('div');
+          holder.innerHTML = window.__pwGateHTML;
+          var gate = holder.firstElementChild;
+          var at = window.__pwGateIndex;
+          if (at >= 0 && at < cb.childNodes.length) cb.insertBefore(gate, cb.childNodes[at]);
+          else cb.insertBefore(gate, cb.firstChild);
+        }
+      }
+
+      var html = '<!DOCTYPE html>\n<html' +
+        (clone.getAttribute('lang') ? ' lang="' + clone.getAttribute('lang') + '"' : '') +
+        '>\n' + clone.innerHTML + '\n</html>';
+
+      var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = 'index.html'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+      toast(swapped
+        ? 'Exported — but ' + swapped + ' replaced image(s) are embedded in the file. Send Claude the originals instead.'
+        : 'Exported index.html — send it to Claude to publish', 6000);
+    }
+
+    document.getElementById('btnSave').addEventListener('click', function () { saveEdits(false); });
+    document.getElementById('btnExport').addEventListener('click', exportHTML);
+    document.getElementById('btnReset').addEventListener('click', resetEdits);
+
+    // Restore anything saved earlier in this browser
+    try {
+      var savedText = localStorage.getItem(STORE_TEXT);
+      if (savedText) {
+        var n = 0;
+        Object.entries(JSON.parse(savedText)).forEach(function (pair) {
+          var el = document.querySelector('[data-editable="' + pair[0].replace(/"/g, '\\"') + '"]');
+          if (el && el.innerHTML !== pair[1]) { el.innerHTML = pair[1]; n++; }
+        });
+        if (n) toast('Restored ' + n + ' unpublished edit(s) from this browser', 5000);
+      }
+      var savedImgs = localStorage.getItem(STORE_IMG);
+      if (savedImgs) {
+        Object.entries(JSON.parse(savedImgs)).forEach(function (pair) {
+          var box = document.querySelector('[data-img-id="' + pair[0].replace(/"/g, '\\"') + '"]');
+          var img = box && box.querySelector('img');
+          if (img) img.src = pair[1];
+        });
+      }
+    } catch (err) {
+      console.warn('Could not restore saved edits:', err);
+    }
+  })();
+  </script>
 
 </body>
 </html>
